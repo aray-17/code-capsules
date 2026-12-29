@@ -269,8 +269,8 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
   try {
     const data=await getJSON("benchmarks/claims_results.json");
     const s=data.summary, sm=document.getElementById("summary");
-    sm.textContent=s.pass+"/"+s.total+" claims reproduce offline"+(EVID?("  .  "+EVID.n_files+" eval runs catalogued"):"");
-    if(s.pass<s.total) sm.classList.add("partial");
+    sm.textContent=s.pass+"/"+s.gated+" claims reproduce offline"+(EVID?("  .  "+EVID.n_files+" eval runs catalogued"):"");
+    if(s.pass<s.gated) sm.classList.add("partial");
     const host=document.getElementById("claims"); host.innerHTML="";
     data.claims.forEach(c=>host.appendChild(claimCard(c)));
   } catch(e){
